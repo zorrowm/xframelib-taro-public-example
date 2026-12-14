@@ -1,22 +1,20 @@
 import { defineConfig, type UserConfigExport } from "@tarojs/cli";
-import TsconfigPathsPlugin from "tsconfig-paths-webpack-plugin";
 import devConfig from "./dev";
 import prodConfig from "./prod";
 import NutUIResolver from "@nutui/auto-import-resolver";
 import Components from "unplugin-vue-components/webpack";
 import path from "path";
-import AutoImport from "unplugin-auto-import/webpack";
-// import UnoCSS from "@unocss/webpack";
-const BundleAnalyzerPlugin =
-  require("webpack-bundle-analyzer").BundleAnalyzerPlugin;
+import { BundleAnalyzerPlugin } from "webpack-bundle-analyzer";
+import loadUnoCSS from "./unocss.cjs";
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
-export default defineConfig<"webpack5">(async (merge, { command, mode }) => {
+export default defineConfig<"webpack5">(async (merge) => {
+  const UnoCSS = await loadUnoCSS();
   const baseConfig: UserConfigExport<"webpack5"> = {
     projectName: "taro-vue3-template",
     date: "2025-9-4",
     designWidth(input) {
       // 配置 NutUI 375 尺寸
-      if (input?.file?.replace(/\\+/g, "/").indexOf("@nutui") > -1) {
+      if (typeof input === "object" && input?.file?.replace(/\\+/g, "/").includes("@nutui")) {
         return 375;
       }
       // 全局使用 Taro 默认的 750 尺寸
@@ -51,6 +49,7 @@ export default defineConfig<"webpack5">(async (merge, { command, mode }) => {
     framework: "vue3",
     alias: {
       "@": path.resolve(__dirname, "..", "src"),
+      "src": path.resolve(__dirname, "..", "src"),
     },
     compiler: {
       type: "webpack5",
@@ -106,53 +105,26 @@ export default defineConfig<"webpack5">(async (merge, { command, mode }) => {
         chain.performance.maxAssetSize(512000); // 最大单个资源大小（单位：字节，512000 = 500KiB）; // 最大入口资源大小
         // .hints(false); // 可选：直接关闭性能警告（不推荐，可能忽略真正的体积问题）
 
-        // 禁用 sourceMap 生成
-        chain.devtool(false);
-        chain.resolve.plugin("tsconfig-paths").use(TsconfigPathsPlugin);
+        // 调试保留源码映射，便于定位微信运行时的模块错误。
+        chain.devtool(process.env.NODE_ENV === "development" ? "source-map" : false);
         chain.module
           .rule("svg")
           .test(/\.svg$/)
-          .use("svg-url-loader")
-          .loader("svg-url-loader") // 需先安装 npm install svg-url-loader -D
-          .options({ encoding: "base64" });
+          .set("type", "asset/inline");
 
-        chain.plugin("unplugin-vue-components").use(
-          Components({
-            dirs: ["src/components"],
-            resolvers: [
-              NutUIResolver({
-                taro: true,
-              }),
-            ],
-            dts: "types/components.d.ts",
-            extensions: ["vue"],
-          })
-        );
-        chain.plugin("unplugin-auto-import").use(
-          AutoImport({
-            imports: [
-              "vue-router",
-              {
-                "@tarojs/taro": ["showToast"],
-              },
-            ],
-            dts: "types/auto-imports.d.ts",
-            dirs: ["src/composables/**", "src/utils"],
-          })
-        );
+        configureVuePlugins(chain, UnoCSS);
         // chain.resolve.alias.set('browser-lib', 'false');
-        // chain.plugin("unocss").use(UnoCSS());
         // 排除 NutUI 图标字体文件
         chain.module
           .rule("fonts")
           .exclude.add(/nutui-iconfont\.(eot|woff|woff2|ttf|svg)$/);
 
-        if (process.env.NODE_ENV === "production") {
+        if (process.env.ANALYZE === "true") {
           chain.plugin("analyzer").use(BundleAnalyzerPlugin, [
             {
               analyzerMode: "static", // 生成静态 HTML 报告
               reportFilename: "bundle-analyzer-report.html", // 报告路径
-              openAnalyzer: true, // 打包后自动打开报告
+              openAnalyzer: false,
             },
           ]);
         }
@@ -190,13 +162,13 @@ export default defineConfig<"webpack5">(async (merge, { command, mode }) => {
       publicPath: "/",
       staticDirectory: "static",
       output: {
-        filename: "js/[name].[hash:8].js",
-        chunkFilename: "js/[name].[chunkhash:8].js",
+        filename: "js/[name].[contenthash:8].js",
+        chunkFilename: "js/[name].[contenthash:8].js",
       },
       miniCssExtractPluginOption: {
         ignoreOrder: true,
-        filename: "css/[name].[hash].css",
-        chunkFilename: "css/[name].[chunkhash].css",
+        filename: "css/[name].[contenthash:8].css",
+        chunkFilename: "css/[name].[contenthash:8].css",
       },
       postcss: {
         autoprefixer: {
@@ -212,13 +184,7 @@ export default defineConfig<"webpack5">(async (merge, { command, mode }) => {
         },
       },
       webpackChain(chain) {
-        chain.resolve.plugin("tsconfig-paths").use(TsconfigPathsPlugin);
-        chain.plugin("unplugin-vue-components").use(
-          Components({
-            resolvers: [NutUIResolver({ taro: true })],
-          })
-        );
-        chain.plugin("unocss").use(UnoCSS());
+        configureVuePlugins(chain, UnoCSS);
       },
     },
     rn: {
@@ -237,3 +203,16 @@ export default defineConfig<"webpack5">(async (merge, { command, mode }) => {
   // 生产构建配置（默认开启压缩混淆等）
   return merge({}, baseConfig, prodConfig);
 });
+
+// 两端保持一致的组件注册及原子样式配置。
+function configureVuePlugins(chain, UnoCSS) {
+  chain.plugin("unplugin-vue-components").use(
+    Components({
+      dirs: ["src/components"],
+      resolvers: [NutUIResolver({ taro: true })],
+      dts: "types/components.d.ts",
+      extensions: ["vue"],
+    })
+  );
+  chain.plugin("unocss").use(UnoCSS());
+}

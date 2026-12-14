@@ -24,17 +24,17 @@
 
 <script setup lang="ts">
 import type IFlashCardSection from './IFlashCardSection';
-import { PropType } from 'vue';
+import type { PropType } from 'vue';
 
 
-const props = defineProps({
+defineProps({
   animateIn:{
       type:String,
       default:'fadeIn',
     },
   dataList:{
     type:Array as PropType<IFlashCardSection[]>,
-    default:[]
+    default:() => []
   }, //数据列表
   nwidth:{
       type:Number,

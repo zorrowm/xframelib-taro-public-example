@@ -25,8 +25,8 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from "vue";
-import { GetContentsv1, getActivityList } from "@/api/TaianMuseumManageSystem";
+import { onMounted, ref } from "vue";
+import { GetContentsv1 } from "@/api/TaianMuseumManageSystem";
 import { PathTourist } from "xframelib-taro";
 const dataList = ref<any[]>([]);
 
@@ -51,14 +51,12 @@ async function initList() {
     checkedLevels: [1],
   };
   const res = await GetContentsv1(paramgg);
-  dataList.value = res.contents;
-
-  const res1 = await getActivityList(8, "All", undefined, undefined, 1);
+  dataList.value = res?.contents ?? [];
 }
 
-onMounted(() => {});
-onUnmounted(() => {});
-initList();
+onMounted(() => {
+  initList().catch((error) => console.warn('活动列表加载失败', error));
+});
 </script>
 
 <style lang="scss">

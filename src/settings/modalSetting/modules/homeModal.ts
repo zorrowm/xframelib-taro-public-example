@@ -1,4 +1,4 @@
-import { IModalConfig } from 'src/models/IModalModels';
+import type { IModalConfig } from 'xframelib-taro';
 
 /**
  * 组件配置项

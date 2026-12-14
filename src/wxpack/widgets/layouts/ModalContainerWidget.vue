@@ -19,7 +19,7 @@ import type { IModalEventData } from 'xframelib-taro';
 export default defineComponent({
   name: 'ModalContainerWidget',
   components: { ModalContainer },
-  setup(props, context) {
+  setup() {
     const modalWidthRef = ref(500);
     //#region 通用对话框的相关代码
     const recordData = ref();

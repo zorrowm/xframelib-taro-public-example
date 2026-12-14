@@ -8,6 +8,8 @@ node_modules/
 workers-vite/node_modules/
 workers-vite/dist/
 workers-vite/pnpm-lock.yaml
-pnpm-lock.yaml
+project.private.config.json
+.pnpm-store/
+*.tsbuildinfo
 
 

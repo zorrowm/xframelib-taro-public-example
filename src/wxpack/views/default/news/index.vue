@@ -7,9 +7,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
-import { appStore } from "@/stores";
-const appState=appStore();
+import { onMounted } from "vue";
 onMounted(() => {
 
 });

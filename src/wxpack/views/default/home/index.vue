@@ -30,6 +30,7 @@
       <div class="menuList">
         <div
           v-for="item in homeMenu"
+          :key="item.url"
           class="menuItem"
           @click="handlePush(item.url)"
         >
@@ -45,6 +46,7 @@
         <div class="newsContainerList">
           <div
             v-for="item in newsList"
+            :key="item.navigationUrl"
             class="newsContainer"
             :style="{
               backgroundImage: `url(https://taianbwg.gis.digsur.com${item.imageUrl})`,
@@ -118,7 +120,11 @@ const homeMenu = [
 // onMounted(()=>{
 
 // })
-const newsList = ref([]);
+interface NewsItem {
+  imageUrl: string;
+  navigationUrl: string;
+}
+const newsList = ref<NewsItem[]>([]);
 async function initNewsList() {
   const param = {
     siteId: 1,
@@ -127,7 +133,7 @@ async function initNewsList() {
     checkedLevels: [1],
   };
   const res = await GetContentsv1(param);
-  newsList.value = res.contents;
+  newsList.value = res?.contents ?? [];
 }
 
 function handlePush(url) {
@@ -151,7 +157,7 @@ function handleIFameURL(url: string) {
   console.log("77777", url);
 }
 onMounted(() => {
-  initNewsList();
+  initNewsList().catch((error) => console.warn('首页资讯加载失败', error));
   if (Global.BackRouteView) {
     const routePath = Global.BackRouteView;
     Global.BackRouteView = undefined;

@@ -10,10 +10,9 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue';
+import { onMounted, onUnmounted } from 'vue';
 import { appStore } from '@/stores';
 // import TopNaviBar from '@/components/TopNaviBar.vue';
-import { Global } from 'xframelib-taro';
 // import Taro from '@tarojs/taro';
 
 // const backBgRef = ref(Global.getResourceURL('./assets/img/back_icon.png'));

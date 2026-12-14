@@ -1,7 +1,7 @@
 <template>
   <ul class="menuBar">
     <li v-for="(item, idx) in menuData" :key="idx" :class="getClass(item)" @click="itemClick(item)">
-      <svg-icon-web v-if="item.icon" :icon="item.icon" class="iconSizeStyle" />
+      <svg-icon-web v-if="item.icon" :icon="item.icon" size="30" color="#aaa" class="iconSizeStyle" />
       <image v-else-if="item.img" class="item-img" :src="getImageURL(item)" />
       {{ item.name }}
     </li>
@@ -25,7 +25,7 @@ const props = defineProps({
   },
   menuData: {
     type: Array<IWidgetMenu>,
-    default: MenuSettings,
+    default: () => MenuSettings,
   },
   itemSize: {
     type: String,
@@ -36,7 +36,6 @@ const props = defineProps({
     default: '',
   }
 });
-const itemLength = ref(MenuSettings.length);
 const router = useRouter();
 const selectedMapList = new Map<string, boolean>();
 const selectedMap = ref<Map<string, boolean>>(selectedMapList);
@@ -63,7 +62,6 @@ function itemClick(menuItem: IWidgetMenu) {
       }
       break;
     case MenuItemEnum.Action:
-      const method = menuItem.path;
       // if (method && ActionTool[method]) {
       //   ActionTool[method](menuItem);
       //   if (menuItem.selected != undefined) {
@@ -145,7 +143,7 @@ function getImageURL(item: IWidgetMenu) {
 function unloadWidgetHandler(evt) {
   if (evt.layoutID === props.layoutID) {
     const widgetID = evt.widgetID;
-    const target = props.menuData.find((item) => {
+    const target = props.menuData?.find((item) => {
       return item.type === 0 && item.path === widgetID && item.unload != false;
     });
     if (target) {

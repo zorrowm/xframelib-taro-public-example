@@ -1,6 +1,6 @@
 <template>
   <div class="demo-list">
-    <nut-list :list-data="data"  @scroll-bottom="onScrollBottom" style="height:100%">
+    <nut-list :list-data="data" style="height:100%">
       <template #default="{ index,item }">
         <div class="list-item grid-cols-6" :style="getBackColorStyle(index)" @click="showSelected(index)">
            <div class="pic" :style="getBackImageStyle(item.img)"></div>
@@ -73,13 +73,6 @@ function getBackColorStyle(index:number)
   const tmpColor= lighten('#9D2F15',rightIndex);
   return `background-color:${tmpColor}`;
 }
-function onScrollBottom()
-{
-  let arr = new Array(100).fill(0)
-  const len = data.value.length
-  data.value = data.value.concat(arr.map((_: number, index: number) => len + index + 1))
-}
-
 onUnmounted(()=>{
   
 })

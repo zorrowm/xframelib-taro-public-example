@@ -20,10 +20,11 @@
 </template>
 
 <script setup lang="ts">
-import {computed, onMounted, ref } from 'vue';
+import {onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { deepMerge, Global, LayoutManager, uuid } from 'xframelib-taro';
-const props = defineProps({
+import type { LayoutManager} from 'xframelib-taro';
+import { deepMerge, Global, uuid } from 'xframelib-taro';
+defineProps({
     hasHeader: {
         type: Boolean,
         default: true,
@@ -42,11 +43,6 @@ if (Global.CurrentWidget) {
     widgetID = CurrentWidgetInfo.target.id;
 }
 
-
-const panelContentHeight=computed(()=>{
-
-    return props.hasHeader?'calc(100% -  var(--nut-navbar-height))':'100%';
-});
 
 function closeItem() {
     if (CurrentWidgetInfo) {

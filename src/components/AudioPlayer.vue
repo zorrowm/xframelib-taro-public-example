@@ -157,12 +157,6 @@ const setVolume = (newVolume) => {
 //   innerAudioContext.muted = muted.value
 // }
 
-// 切换循环状态
-const toggleLoop = () => {
-  loop.value = !loop.value
-  innerAudioContext.loop = loop.value
-}
-
 // 处理进度条点击
 const handleProgressTap = (e) => {
   if (!duration.value) return
@@ -213,13 +207,15 @@ const updateAudioProgress = (percent) => {
 watch(volume, (newVal) => {
   innerAudioContext.volume = newVal / 100
 })
-watch(props.src, srcVal => {
-  if (srcVal && initAudioContext) {
+watch(() => props.src, srcVal => {
+  if (innerAudioContext) {
+    innerAudioContext.stop();
     isPlaying.value = false;
     currentTime.value = 0;
     duration.value = 0;
     progress.value = 0;
-    initAudioContext.src = srcVal;
+    isDragging.value = false;
+    innerAudioContext.src = srcVal;
   }
 })
 

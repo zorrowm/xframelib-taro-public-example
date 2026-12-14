@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { RouteRecordRaw } from 'vue-router';
+import type { RouteRecordRaw } from 'vue-router';
 
 interface IAsyncrouteState {
   menus: RouteRecordRaw[];

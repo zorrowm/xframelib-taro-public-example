@@ -1,0 +1,3 @@
+minimumReleaseAgeExclude:
+  - '@unocss-applet/preset-applet@0.18.3'
+  - '@unocss-applet/preset-rem-rpx@0.18.3'

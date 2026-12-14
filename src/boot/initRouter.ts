@@ -1,4 +1,4 @@
-import { asyncRouteStore, appStore } from "src/stores";
+import { appStore } from "src/stores";
 import type { Router } from "vue-router";
 import { Global } from "xframelib-taro";
 import { PathTourist} from "xframelib-taro";
@@ -15,14 +15,16 @@ function createRouterGuards(router: Router) {
   //   const toName = to.name as string;
   //   toPath = to.path;
   // });
-  router.afterEach((to: any, from, failure) => {
+  router.afterEach((to, _from, failure) => {
+    if (failure) return;
     if (!appState) appState = appStore();
     //设置网页Title
-    appState.setNavigationTitle(to.meta.title);
+    appState.setNavigationTitle(typeof to.meta.title === 'string' ? to.meta.title : undefined);
 
     // 维护路由历史栈（存储访问过的路由path）
     const historyStack = PathTourist.routeHistoryStack;
     const historyCount = historyStack.length;
+    if (typeof to.name !== 'string') return;
     if (historyCount === 0) historyStack.push(to.name);
     else if (historyStack[historyCount - 1] !== to.name) {
       // 避免重复添加相同路由（如同一页面刷新）

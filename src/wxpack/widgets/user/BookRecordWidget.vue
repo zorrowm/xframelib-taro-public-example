@@ -30,10 +30,8 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
 import WidgetBackPanel from '@/components/WidgetBackPanel.vue';
-import { appStore } from '@/stores';
 import { Global } from 'xframelib-taro';
 const tabValue = ref('1');
-const appState = appStore();
 
 const data = ref(new Array(50).fill(0))
 

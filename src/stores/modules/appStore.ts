@@ -7,15 +7,16 @@ import type { ProjectConfig } from "@/models/IConfig";
 const PROJ_CONFIG_KEY = 'PROJ_SETTINGS_KEY';
 const appStorage = new Storage('');
 
-const defaultObj: ProjectConfig = {
-  ...projectSetting,
-};
-
 //定义Store函数
 const appStore = defineStore("app", {
   state: () =>{
     const cacheValue = appStorage.get(PROJ_CONFIG_KEY);
-    const stateData = cacheValue||defaultObj;
+    const stateData: ProjectConfig = {
+      ...projectSetting,
+      ...cacheValue,
+      // 启动引导只在当前运行期间关闭，忽略旧版本持久化的关闭状态。
+      loadingGuide: projectSetting.loadingGuide,
+    };
 
     return stateData;
   },
@@ -24,8 +25,8 @@ const appStore = defineStore("app", {
      * 底部栏是否显示
      * @returns
      */
-    isBottomVisible() {
-      return !(this.bottomHeight === 0);
+    isBottomVisible(state): boolean {
+      return state.layoutBottomHeight !== 0;
     }
   },
   actions: {
@@ -37,7 +38,7 @@ const appStore = defineStore("app", {
       if (title) {
         this.navigationBarTitle =title;
       } else {
-        this.navigationBarTitle = Global.Config.SiteTitle;
+        this.navigationBarTitle = Global.Config.SiteTitle ?? '';
       }
     },
     /**
@@ -64,13 +65,17 @@ const appStore = defineStore("app", {
     },
     //获取缓存
     getCacheStore() {
-      let cacheValue = appStorage.get(PROJ_CONFIG_KEY);
-      if (!cacheValue) cacheValue = defaultObj;
-      return cacheValue;
+      return {
+        ...projectSetting,
+        ...appStorage.get(PROJ_CONFIG_KEY),
+        loadingGuide: projectSetting.loadingGuide,
+      } as ProjectConfig;
     },
      //保存
     saveCacheStore() {
-      appStorage.set(PROJ_CONFIG_KEY, this.$state);
+      const config = { ...this.$state };
+      delete config.loadingGuide;
+      appStorage.set(PROJ_CONFIG_KEY, config);
     },
     /**
      * 清除

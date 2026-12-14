@@ -1,6 +1,7 @@
 <template>
     <view :style="appStyle" class="appContainer">
         <router-view></router-view>
+        <StartupGuide v-if="appState.loadingGuide" :src="guideVideoURL" @complete="appState.loadingGuide = false" />
     </view>
 
 </template>
@@ -14,7 +15,11 @@ import Taro from '@tarojs/taro';
 import { appStore } from '@/stores';
 import routesArray from '../router/index';
 import  { PathTourist } from 'xframelib-taro';
+import StartupGuide from '@/components/StartupGuide.vue';
+import { getRightURL } from '@/utils/sysTool';
 
+const appState = appStore();
+const guideVideoURL = getRightURL('/assets/img/video-guide.mp4');
 
 // 获取窗口信息
 const { pixelRatio, windowWidth, windowHeight, statusBarHeight } = Taro.getWindowInfo();
@@ -49,7 +54,6 @@ onMounted(() => {
     //初始化-视图路由
     PathTourist.initRoutes(routes, '/default');
 
-    const appState = appStore();
     appState.$patch({
         pixelRatio, windowWidth, windowHeight, statusBarHeight, navigationBarTitle: Global.Config.SiteTitle
     });

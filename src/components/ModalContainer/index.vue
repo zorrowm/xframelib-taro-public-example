@@ -9,7 +9,8 @@
 import { EmitMsg, OffEventHandler, OnEventHandler } from 'src/events';
 import WidgetsEvent from 'src/events/modules/WidgetsEvent';
 import type { IExtraProperty } from 'xframelib-taro';
-import { computed, defineComponent, onMounted, onUnmounted,PropType, ref, watch } from 'vue';
+import type {PropType} from 'vue';
+import { computed, defineComponent, onMounted, onUnmounted, ref, watch } from 'vue';
 import { Global } from 'xframelib-taro';
 
 export default defineComponent({
@@ -57,18 +58,18 @@ export default defineComponent({
     });
 
     //确定
-    const handleOk = (e: MouseEvent) => {
+    const handleOk = () => {
       const formChild = props.content;
       if (formChild) {
         if (formChild.validateForm) {
           formChild
             .validateForm()
-            .then((res) => {
+            .then(() => {
               //校验成功
               visibleRef.value = false;
               EmitMsg(formChild.name, true);
             })
-            .catch((ex) => {
+            .catch(() => {
               Global.Message.err('表单校验失败！');
             });
         } else {
@@ -78,12 +79,12 @@ export default defineComponent({
       }
     };
     //取消
-    const handleCancel = (e: MouseEvent) => {
+    const handleCancel = () => {
       visibleRef.value = false;
       if (props.content) EmitMsg(props.content.name, false);
     };
 
-    function closeModal(data) {
+    function closeModal() {
       visibleRef.value = false;
     }
     onMounted(() => {
@@ -94,7 +95,7 @@ export default defineComponent({
     });
 
     const cardStyle = computed(() => {
-      return `width: ${props.width}px; max-width: 80%`;
+      return { width: `${props.width}px`, maxWidth: '80%' };
     });
     return {
       dataRef,

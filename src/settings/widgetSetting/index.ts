@@ -1,7 +1,6 @@
 import type { IWidgetConfig } from "xframelib-taro";
 import { globFilterLayoutWidgetConfig } from "xframelib-taro";
 
-//@ts-ignore
 const components = require.context("./modules", false, /\.ts$/);
 //导出widgetConfig字典
 const widgetCofigMap: Map<

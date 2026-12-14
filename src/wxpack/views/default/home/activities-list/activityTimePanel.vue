@@ -70,7 +70,6 @@
 import bookContainer from "@/wxpack/components/book-container.vue";
 import cultureButton from "@/wxpack/components/culture-button.vue";
 import { ref } from "vue";
-import { activitySubmit } from "@/api/TaianMuseumManageSystem";
 
 const value = ref(null);
 const onChange = (val: Date) => {
@@ -110,45 +109,6 @@ function disableDay(day: any) {
 
 function doAddUser() {}
 
-async function submitForm() {
-  const param = {
-    id: 0,
-    guid: "",
-    createdDate: "2025-09-23T07:48:24.901Z",
-    lastModifiedDate: "2025-09-23T07:48:24.901Z",
-    orderNum: "",
-    huoDongSettingID: 1,
-    siteId: 1,
-    channelId: 8,
-    contentId: 92,
-    visitTime: "2025-09-27T00:00:00",
-    timeSlot: "9:00-12:00",
-    userId: 1,
-    phoneNum: "13500000000",
-    ipAddress: "",
-    status: "All",
-    peopleInfos: [
-      {
-        Name: "张三",
-        CardType: "身份证",
-        CardNum: "1111111111111",
-        PhoneNum: "13711111111",
-        QRCode: "",
-      },
-      {
-        Name: "李四",
-        CardType: "身份证",
-        CardNum: "2222222222",
-        PhoneNum: "13666666666",
-        QRCode: "",
-      },
-    ],
-    peopleCount: 2,
-    orderTime: "2025-09-23T07:48:24.901Z",
-  };
-
-  const res = await activitySubmit(param);
-}
 </script>
 
 <style lang="scss">

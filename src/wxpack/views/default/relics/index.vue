@@ -4,7 +4,7 @@
     <div class="viewerContainer">
 
       <div class="leftArrow">
-        <svg-icon-web icon="ep:arrow-left-bold" :size="30" @click="handlePrev"></svg-icon-web>
+        <svg-icon-web icon="ep:arrow-left-bold" :size="30" color="#fff" @click="handlePrev"></svg-icon-web>
       </div>
       <!-- <div class="viewer360"> -->
         <nut-swiper ref="swiperRef" class="viewer360" @change="handleChange">
@@ -15,7 +15,7 @@
 
       <!-- </div> -->
       <div class="rightArrow">
-        <svg-icon-web icon="ep:arrow-right-bold" :size="30" @click="handleNext"></svg-icon-web>
+        <svg-icon-web icon="ep:arrow-right-bold" :size="30" color="#fff" @click="handleNext"></svg-icon-web>
       </div>
       <div class="logo360" @click="loadRelic360Widget"></div>
     </div>
@@ -30,12 +30,10 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import { appStore } from "@/stores";
 import { Global,PathTourist } from "xframelib-taro";
 import Taro from "@tarojs/taro";
 import { getRightURL } from "@/utils/sysTool";
 
-const appState = appStore();
 onMounted(() => {
 });
 
@@ -74,7 +72,7 @@ Taro.scanCode({
     console.log('扫描结果',res);
     Global.Message.info(res.result);
   },
-  fail:(res)=>{
+  fail:()=>{
     Global.Message.warn('扫码失败！');
   }
 })

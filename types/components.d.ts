@@ -11,6 +11,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AppIcon: typeof import('./../src/components/AppIcon.vue')['default']
     ArticleComponent: typeof import('./../src/components/ArticleComponent.vue')['default']
     AudioPlayer: typeof import('./../src/components/AudioPlayer.vue')['default']
     ControlVisibleWidgetTemplate: typeof import('./../src/components/ControlVisibleWidgetTemplate.vue')['default']
@@ -37,6 +38,7 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     SinglePagePanel: typeof import('./../src/components/SinglePagePanel.vue')['default']
+    StartupGuide: typeof import('./../src/components/StartupGuide.vue')['default']
     SwipeUpdown: typeof import('./../src/components/SwipeUpdown.vue')['default']
     TopNaviBar: typeof import('./../src/components/TopNaviBar.vue')['default']
     TransitionSlide: typeof import('./../src/components/TransitionSlide.vue')['default']

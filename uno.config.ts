@@ -1,12 +1,19 @@
-import { defineConfig } from "unocss";
-import { presetApplet, presetRemRpx } from "unocss-applet";
+import type { UserConfig } from "@unocss/core";
+import { presetApplet } from "@unocss-applet/preset-applet";
+import { presetRemRpx } from "@unocss-applet/preset-rem-rpx";
 
 
 /**
  * Create UnoCSS config
  */
-export function createConfig({ strict = true, dev = true } = {}) {
-  return defineConfig({
+export function createConfig() {
+  return {
+    content: {
+      pipeline: {
+        // Vue 原文件已包含完整模板；子模块 ID 带查询参数，不是真实磁盘路径。
+        exclude: [/node_modules/, /\.vue\?/],
+      },
+    },
     presets: [
       presetApplet(),
       presetRemRpx({
@@ -14,7 +21,7 @@ export function createConfig({ strict = true, dev = true } = {}) {
         screenWidth: 375,
         mode: "rem2rpx",
       }),
-    ] as any,
+    ],
     shortcuts: {}, //分组样式
     rules: [
       //自定义样式
@@ -46,7 +53,7 @@ export function createConfig({ strict = true, dev = true } = {}) {
         },
       ],
     ],
-  });
+  } satisfies UserConfig;
 }
 
 export default createConfig();

@@ -7,7 +7,6 @@
 </template>
 
 <script setup lang="ts">
-import Taro from '@tarojs/taro';
 import { Global } from 'xframelib-taro';
 import  { PathTourist } from 'xframelib-taro';
 

@@ -10,7 +10,7 @@
     "module": "esnext",
     "removeComments": false,
     "preserveConstEnums": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "experimentalDecorators": true,
     "noImplicitAny": false,
     "allowSyntheticDefaultImports": true,
@@ -19,20 +19,18 @@
     "noUnusedParameters": true,
     "strictNullChecks": true,
     "sourceMap": true,
-    "baseUrl": ".",
     "rootDir": ".",
     "jsx": "preserve",
     "allowJs": true,
     "resolveJsonModule": true,
-    "typeRoots": [
-      "node_modules/@types"
-    ],
+    "skipLibCheck": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "src/*": ["./src/*"]
     },
-    "types": ["@tarojs/taro","node","@tarojs/components"]
+    "types": ["@tarojs/taro", "node", "webpack-env"]
   },
-  "include": ["./src", "./types", "components.d.ts"],
+  "include": ["./src", "./config", "./types", "uno.config.ts"],
   "exclude": ["node_modules", "dist","workers-vite"],
   "compileOnSave": false
 }

@@ -23,7 +23,7 @@
       </div>
       <div class="funcList">
         <nut-list :list-data="dataList" style="height:100%">
-          <template #default="{ index, item }">
+          <template #default="{ item }">
             <div class="list-item grid-cols-6" @click="showSelected(item)">
               <svg-icon-web  :icon="item.img" :size="26"></svg-icon-web>
               <div class="info ">{{ item.title }}</div>
@@ -68,9 +68,6 @@ const dataList = ref([
 
 ]);
 
-function getBackImageStyle(iconURL: string) {
-  return `pic '${iconURL}`;
-}
 
 function showSelected(item: any) {
   // if(!userRef.value)

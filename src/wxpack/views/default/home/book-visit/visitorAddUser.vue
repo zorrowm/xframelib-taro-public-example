@@ -51,8 +51,9 @@ import cultureButton from '@/wxpack/components/culture-button.vue';
 import { onMounted, ref } from 'vue';
 import { verifyPhone, verifyIdCard, Global } from 'xframelib-taro';
 import privateContract from '@/components/privateContract.vue';
+import type { FormInstance } from '@nutui/nutui-taro';
 
-const formRef = ref(null)
+const formRef = ref<FormInstance | null>(null)
 const checkContract = ref(false);
 const showContract = ref(false);
 const formData = ref({
@@ -101,8 +102,8 @@ function doVisitor() {
         Global.Message.warn('请阅读并同意，用户隐私条款！');
         return;
     }
-    //@ts-ignore
-    formRef.value?.validate().then(({ valid, errors }) => {
+    formRef.value?.validate().then((result) => {
+        const { valid, errors } = result as { valid: boolean; errors: unknown[] };
         if (valid) {
             console.log('参观者信息：', formData.value);
             Global.Message.info('添加参观者信息完成！');

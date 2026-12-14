@@ -10,6 +10,7 @@ const setting: ProjectConfig = {
 
   //是否显示返回按钮
   showNavigationBarBack: true,
+  showNavigationBarHome: false,
   //标题栏
   navigationBarTitle: '',
   // 导航栏高度

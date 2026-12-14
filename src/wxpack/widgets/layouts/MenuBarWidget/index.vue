@@ -14,9 +14,10 @@ import './menuBarStyle.scss';
 
 import ChildMenuBar from 'src/components/WidgetMenuBar/index.vue';
 import MenuSettings from 'src/settings/widgetMenuSetting/index';
-import { findMenuConfig } from 'src/widgets/WidgetUtils';
+import { findMenuConfig } from '@/utils/WidgetUtils';
 import { getCurrentInstance, onMounted, ref } from 'vue';
-const childMenus = ref([]);
+import type { IWidgetMenu } from 'xframelib-taro';
+const childMenus = ref<IWidgetMenu[]>([]);
 //修改以下变量 :key="keyRef"
 const layoutIDRef = ref('');
 const instance = getCurrentInstance();
@@ -27,7 +28,7 @@ onMounted(() => {
   layoutIDRef.value = layoutid;
   const targetMenu = findMenuConfig(MenuSettings, wid);
   if (targetMenu) {
-    childMenus.value.push(...targetMenu.children);
+    childMenus.value.push(...(targetMenu.children ?? []));
   }
 });
 /**

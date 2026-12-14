@@ -35,3 +35,4 @@ const SysConfig = {
 
 //#region *********其他可扩展执行的JS代码
 globalThis.SysConfig = SysConfig;
+export default SysConfig;

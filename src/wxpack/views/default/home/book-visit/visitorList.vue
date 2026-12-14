@@ -5,7 +5,7 @@
           color="#f00"></svg-icon-web> 添加参观者</div>
       <div class="usrList">
         <nut-list :list-data="dataList"  class="visitor-list">
-          <template #default="{ index, item }">
+          <template #default="{ item }">
             <div class="list-item-content">
               <div class="itemCheck">  
                   <nut-checkbox v-model="item.checked">  </nut-checkbox>

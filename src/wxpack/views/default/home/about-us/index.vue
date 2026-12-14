@@ -16,11 +16,8 @@
 <script setup>
 import { onMounted, onUnmounted,ref } from "vue";
 import ArticleComponent from "src/components/ArticleComponent.vue";
-import { appStore } from "@/stores";
-import { Global } from "xframelib-taro";
 import { getRightURL } from "@/utils/sysTool";
 
-const appState=appStore();
 const newsImg1Ref=ref(getRightURL("/assets/img/home/news1.png"));
 const newsImg2Ref=ref(getRightURL("/assets/img/home/news2.png"));
 onMounted(()=>{

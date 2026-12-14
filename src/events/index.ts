@@ -1,5 +1,6 @@
-import type { Handler } from "xframelib-taro";
 import { Global } from "xframelib-taro";
+// 业务事件只传递一个 payload，避免依赖库未导出的内部 Handler 类型。
+type Handler = (event: any) => void;
 
 import StatusEvent from "./modules/StatusEvent";
 

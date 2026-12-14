@@ -24,7 +24,7 @@
                 </div>
                 <div class="infoContent">
                     <nut-list :list-data="userData" class="listContent">
-                        <template #default="{ index, item }">
+                        <template #default="{ item }">
                             <div class="infoItem">
 
                                 <div>姓名：{{ item.name }}</div>
@@ -46,9 +46,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
 import WidgetBackPanel from '@/components/WidgetBackPanel.vue';
-import { appStore } from '@/stores';
 import cultureButton from '@/wxpack/components/culture-button.vue';
-const appState = appStore();
 
 const userData = ref([{
     name: '1-2323',

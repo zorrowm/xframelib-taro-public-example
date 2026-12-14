@@ -55,7 +55,7 @@ function gotoMeiTuan() {
             // 可以传递一些额外数据，但需美团小程序支持接收
         },
         envVersion: 'trial',
-        success: function (res) {
+        success: function () {
             // 打开成功
             console.log('打开成功！')
         },

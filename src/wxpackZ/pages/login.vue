@@ -7,7 +7,7 @@
           <div class="loginTab">
             <nut-tabs v-model="tabValueRef">
               <nut-tab-pane title="账号登录" pane-key="1">
-                <nut-form ref="formRef" :model-value="formData" label-position="top" star-position="right">
+                <nut-form :model-value="formData" label-position="top" star-position="right">
                   <nut-form-item label="用户名" required prop="name">
                     <nut-input v-model="formData.name" :border="true" placeholder="请输入账号" type="text" clearable/>
                   </nut-form-item>
@@ -59,7 +59,6 @@ import SinglePagePanel from '@/components/SinglePagePanel.vue';
 import privateContract from '@/components/privateContract.vue';
 
 const userState = userStore()
-const formRef = ref(null);
 const tabValueRef = ref('1')
 const formData = ref({
   name: '',

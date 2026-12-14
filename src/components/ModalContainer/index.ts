@@ -1,9 +1,8 @@
 import modalsConfigArray from 'src/settings/modalSetting';
-import { DefineComponent } from 'vue';
+import type { Component } from 'vue';
 import { Global } from 'xframelib-taro';
-type VueComponent = DefineComponent; //DefineComponent<{}, {}, any>;
 //容器
-const modalMap: Map<string, VueComponent> = new Map();
+const modalMap: Map<string, Component> = new Map();
 /**
  * 加载对话框模块
  * @param modalID Modal模块ID
@@ -15,14 +14,13 @@ async function loadModal(modalID: string) {
   }
   const modalTarget = modalsConfigArray.find((p) => p.id === modalID);
   if (modalTarget) {
-    const modalObj = await modalTarget.component().catch((ex) => {
+    const modalObj = await modalTarget.component().catch(() => {
       Global.Message.warn('加载Modal模块失败：' + modalTarget.id);
     });
     if (modalObj) {
-      //@ts-ignore
-      modalMap.set(modalID, modalObj.default);
-            //@ts-ignore
-      return modalObj.default;
+      const component = ('default' in modalObj ? modalObj.default : modalObj) as Component;
+      modalMap.set(modalID, component);
+      return component;
     } else return undefined;
   } else {
     Global.Message.warn(`Modal模块不存在：${modalID}`);
@@ -35,11 +33,8 @@ async function loadModal(modalID: string) {
  */
 async function disposeModal(modalID: string) {
   if (modalMap.has(modalID)) {
-    const modalObj = modalMap.get(modalID);
     modalMap.delete(modalID);
-    //卸载
-    //@ts-ignore
-    if (modalObj != undefined) modalObj.unmounted();
+    // 缓存保存的是组件定义，实例的卸载由 Vue 的组件生命周期负责。
   }
 }
 

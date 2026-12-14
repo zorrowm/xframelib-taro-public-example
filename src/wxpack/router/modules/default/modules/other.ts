@@ -1,4 +1,3 @@
-import { getRouteURL } from 'xframelib-taro';
 
 const defaultRoutes = [
     {

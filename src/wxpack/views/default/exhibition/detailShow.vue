@@ -10,7 +10,7 @@
             <div class="titleBar">
                 <div class="titleInfo">测试名称</div>
                 <div @click="doChangeCollect"> <svg-icon-web icon="ant-design:heart-filled" size="30"
-                        :style="collectStyle"></svg-icon-web></div>
+                        :color="isCollect ? '#f00' : '#aaa'"></svg-icon-web></div>
             </div>
             <div class="soundPanel">
                 <AudioPlayer src='https://zorrowm.github.io/weixin/taian/assets/img/test.mp3'></AudioPlayer>
@@ -19,8 +19,8 @@
         <div class="textShow">
             <SwipeUpdown class="soundBottom" @swipe="collapeTextPanel">
                 <div>
-                    <svg-icon-web v-if="!isShow" icon="ep:arrow-up" :size="24" class="text-gray"></svg-icon-web>
-                    <svg-icon-web v-else icon="ep:arrow-down" :size="24" class="text-gray"></svg-icon-web>
+                    <svg-icon-web v-if="!isShow" icon="ep:arrow-up" :size="24" color="#999"></svg-icon-web>
+                    <svg-icon-web v-else icon="ep:arrow-down" :size="24" color="#999"></svg-icon-web>
                 </div>
                 <div class="text-#B74C33">{{ bottomInfo }}</div>
             </SwipeUpdown>
@@ -34,7 +34,6 @@
 import { ref, computed,onMounted } from 'vue';
 import AudioPlayer from '@/components/AudioPlayer.vue';
 import SwipeUpdown from '@/components/SwipeUpdown.vue';
-import { Global } from 'xframelib-taro';
 import { useRoute } from 'vue-router';
 
 const route=useRoute();
@@ -61,9 +60,6 @@ const bottomInfo = computed(() => {
 });
 //是否被收藏了
 const isCollect = ref(false);
-const collectStyle = computed(() => {
-    return isCollect.value ? "color:#f00" : "color:#aaa";
-})
 function doChangeCollect() {
     //TODO: 提交收藏处理
     isCollect.value = !isCollect.value;

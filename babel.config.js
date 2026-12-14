@@ -6,6 +6,7 @@ module.exports = {
       // 关闭 ES6 转 ES5
       transpile: false,
       framework: 'vue3',
+      vueJsx: false,
       ts: true,
       compiler: 'webpack5',
     }]

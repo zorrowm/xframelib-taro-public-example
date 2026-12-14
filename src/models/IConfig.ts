@@ -1,4 +1,3 @@
-import {Ref} from 'vue';
 /**
  * 系统整体的配置
  */
@@ -17,6 +16,7 @@ export interface ProjectConfig {
   //#region 头部导航栏
   //是否显示返回按钮
   showNavigationBarBack: boolean;
+  showNavigationBarHome: boolean;
   //导航标题内容
   navigationBarTitle:string;
   //导航栏高度
@@ -27,6 +27,6 @@ export interface ProjectConfig {
   layoutBottomHeight: number;
   //跳转外部浏览链接
   iframeModalURL?:string;
-  //首页加载导览进度（控制只首次加载）
+  // 当前运行期间的启动引导状态，不持久化
   loadingGuide?:boolean;
 }

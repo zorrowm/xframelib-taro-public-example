@@ -1,5 +1,3 @@
-import functionSettings from "src/settings/functionSetting";
-
 import widgetConfigMap from "src/settings/widgetSetting/index";
 
 import type { IWidgetConfig } from "xframelib-taro";
@@ -40,37 +38,13 @@ export function isNoRightVerify() {
 }
 
 /**
- * 白名单数组
- */
-const resultWhiteList: Map<string, IWidgetConfig[]> = new Map();
-/**
- * 获取不需要登录时，白名单
- * Layouts对应的WidgetConfig数组
- * @returns
- */
-function getWhiteListWidgetConfig() {
-  const layoutIDwhiteList = ["portalLayout", "bigScreenLayout", "mainLayout"];
-
-  if (resultWhiteList.size == 0) {
-    layoutIDwhiteList.forEach((key) => {
-      if (widgetConfigMap.has(key)) {
-        const tmp = widgetConfigMap.get(key);
-        if (tmp) resultWhiteList.set(key, tmp);
-      }
-    });
-  }
-  return resultWhiteList;
-}
-
-/**
  * 获取授权的Widget组件列表
  * @returns
  */
 export function getRightWidgetConfig():
   | Map<string, IWidgetConfig[]>
   | undefined {
-  let result: Map<string, IWidgetConfig[]> | undefined = undefined;
-  result = widgetConfigMap;
+  const result = widgetConfigMap;
   Global.RightWidgetConfigMap = result;
   return result;
 }

@@ -12,14 +12,8 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted,ref } from "vue";
-import { appStore } from "@/stores";
+import { onMounted, onUnmounted } from "vue";
 import CultureButton from "@/wxpack/components/culture-button.vue";
-const appState = appStore();
-const formData = ref({
-  name: '',
-  age: ''
-})
 
 onMounted(() => {
 })
