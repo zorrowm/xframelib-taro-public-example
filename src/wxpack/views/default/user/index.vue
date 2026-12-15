@@ -36,8 +36,9 @@
   </div>
 </template>
 <script setup lang="ts">
+import { PathTourist } from 'xframelib-taro';
 import { computed,onMounted, ref } from 'vue';
-import { Global,PathTourist } from 'xframelib-taro';
+import { Global } from 'xframelib-taro';
 import { userStore } from '@/stores';
 import Taro from '@tarojs/taro';
 

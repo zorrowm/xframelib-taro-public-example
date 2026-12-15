@@ -10,19 +10,21 @@
 </template>
 
 <script setup lang="ts">
+import type { IWidgetMenu } from '@/models/appConfig';
 import './menuBarStyle.scss';
 
 import ChildMenuBar from 'src/components/WidgetMenuBar/index.vue';
 import MenuSettings from 'src/settings/widgetMenuSetting/index';
 import { findMenuConfig } from '@/utils/WidgetUtils';
-import { getCurrentInstance, onMounted, ref } from 'vue';
-import type { IWidgetMenu } from 'xframelib-taro';
+import { onMounted, ref } from 'vue';
+import { useWidget } from 'xframelib-taro';
+
 const childMenus = ref<IWidgetMenu[]>([]);
 //修改以下变量 :key="keyRef"
 const layoutIDRef = ref('');
-const instance = getCurrentInstance();
-const wid = instance?.proxy?.$options.id;
-const layoutid = instance?.proxy?.$options.layoutID;
+const { currentWidget } = useWidget();
+const wid = currentWidget.wid;
+const layoutid = currentWidget.layoutid;
 const keyRef = ref(wid);
 onMounted(() => {
   layoutIDRef.value = layoutid;

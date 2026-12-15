@@ -1,7 +1,8 @@
+import { PathTourist } from 'xframelib-taro';
 import { appStore } from "src/stores";
 import type { Router } from "vue-router";
 import { Global } from "xframelib-taro";
-import { PathTourist} from "xframelib-taro";
+
 import { createRouter, createMemoryHistory } from 'vue-router';
 import type { App } from 'vue';
 
@@ -20,8 +21,10 @@ function createRouterGuards(router: Router) {
     if (!appState) appState = appStore();
     //设置网页Title
     appState.setNavigationTitle(typeof to.meta.title === 'string' ? to.meta.title : undefined);
+    // 与参考项目一致，仅四个主菜单视图显示底栏；返回子视图时继续隐藏。
+    appState.showLayoutBottom(['home', 'exhibit', 'relics', 'user'].includes(String(to.name)));
 
-    // 维护路由历史栈（存储访问过的路由path）
+    // 基础库使用路由名称恢复页面离开前的视图。
     const historyStack = PathTourist.routeHistoryStack;
     const historyCount = historyStack.length;
     if (typeof to.name !== 'string') return;

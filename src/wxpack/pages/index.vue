@@ -7,6 +7,7 @@
 </template>
 
 <script lang="ts" setup>
+import { PathTourist } from 'xframelib-taro';
 import { OffEventHandler, OnEventHandler } from 'src/events';
 import { computed, onMounted, onUnmounted } from 'vue';
 import { Global, SysEvents } from 'xframelib-taro';
@@ -14,7 +15,7 @@ import WidgetsEvent from '@/events/modules/WidgetsEvent';
 import Taro from '@tarojs/taro';
 import { appStore } from '@/stores';
 import routesArray from '../router/index';
-import  { PathTourist } from 'xframelib-taro';
+
 import StartupGuide from '@/components/StartupGuide.vue';
 import { getRightURL } from '@/utils/sysTool';
 
@@ -52,6 +53,7 @@ function doUnloadWidgetHandler(widgetID: string) {
 onMounted(() => {
     const routes = routesArray;
     //初始化-视图路由
+    PathTourist.CurrentPageURL = '/wxpack/pages/index';
     PathTourist.initRoutes(routes, '/default');
 
     appState.$patch({
@@ -62,8 +64,6 @@ onMounted(() => {
     OnEventHandler(SysEvents.AxiosRequestErrorEvent, requestErrorHandler);
     OnEventHandler(WidgetsEvent.WidgetClosed, doUnloadWidgetHandler);
     // WebCacheTool.set('1', 'test1213132');
-    //去上次的页面
-    PathTourist.toInitView();
 });
 
 onUnmounted(() => {

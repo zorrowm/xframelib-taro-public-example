@@ -51,10 +51,11 @@
   </SinglePagePanel>
 </template>
 <script setup lang="ts">
+import { PathTourist } from 'xframelib-taro';
 import Taro, { useLoad } from '@tarojs/taro'
 import { ref } from 'vue'
 import { userStore } from '@/stores'
-import { Global, PathTourist } from "xframelib-taro";
+import { Global } from 'xframelib-taro';
 import SinglePagePanel from '@/components/SinglePagePanel.vue';
 import privateContract from '@/components/privateContract.vue';
 

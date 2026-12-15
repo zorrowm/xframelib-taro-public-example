@@ -11,9 +11,10 @@
 </template>
 
 <script setup lang="ts">
+import { PathTourist } from 'xframelib-taro';
 import { computed } from 'vue';
 import Taro from '@tarojs/taro';
-import { PathTourist } from "xframelib-taro";
+
 
 const props = defineProps({
     title: {

@@ -14,13 +14,13 @@
 </template>
 
 <script setup lang="ts">
+import { PathTourist } from 'xframelib-taro';
 import { appStore } from '@/stores';
-import { PathTourist} from "xframelib-taro";
+
 
 const appState = appStore();
 // 处理返回逻辑
 const handleBack = () => {
-  appState.showLayoutBottom(true);
   //后退——浏览历史记录
   PathTourist.toBackView();
 }

@@ -1,6 +1,11 @@
 /* app.scss */
 @forward "./assets/style/core";
 
+.layout-route-content {
+    width: 100%;
+    height: 100%;
+}
+
 .h5-template
 {
     position: absolute;

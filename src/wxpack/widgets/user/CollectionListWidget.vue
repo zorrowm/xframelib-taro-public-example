@@ -14,9 +14,10 @@
 </template>
 
 <script setup lang="ts">
+import { PathTourist } from 'xframelib-taro';
 import {onMounted, onUnmounted } from 'vue';
 import WidgetBackPanel from '@/components/WidgetBackPanel.vue';
-import { Global, PathTourist } from 'xframelib-taro';
+import { Global } from 'xframelib-taro';
 
 function goDetailView(idx:number)
 {

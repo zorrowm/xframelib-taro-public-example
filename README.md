@@ -16,6 +16,8 @@ pnpm.cmd dev:weapp
 
 将项目根目录导入微信开发者工具，编译目录使用 `dist/`。`project.private.config.json` 是本机配置，已加入忽略列表。
 
+当前 `xframelib-taro` 使用本地依赖 `file:../xframelib-taro/publish`（0.3.0），安装前请确保同级库的 `publish/dist` 已构建。本地库更新后运行 `pnpm.cmd install`，再执行 `pnpm.cmd build:weapp` 同步并编译。视图导航直接使用库导出的 `PathTourist`，菜单等业务类型在 `src/models/appConfig.ts`；布局通过 `main` 插槽显式渲染 `router-view`。
+
 ## 常用命令
 
 | 命令 | 用途 |

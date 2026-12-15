@@ -1,4 +1,5 @@
-import type { IRoleFunction } from "xframelib-taro";
+import type { IRoleFunction } from '@/models/appConfig';
+
 /**
  * 功能点列表
  */

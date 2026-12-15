@@ -1,5 +1,7 @@
-import type { IWidgetMenu } from 'xframelib-taro';
-import { MenuItemEnum } from 'xframelib-taro';
+import type { IWidgetMenu } from '@/models/appConfig';
+import { MenuItemEnum } from '@/models/appConfig';
+
+
 
 const menuCofig: Array<IWidgetMenu> = [
   {

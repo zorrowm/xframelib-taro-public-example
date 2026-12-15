@@ -1,5 +1,6 @@
+import { getRouteURL, recursiveRoutes } from '@/utils/configModules';
 import type { RouteRecordRaw } from 'vue-router';
-import { getRouteURL,recursiveRoutes } from 'xframelib-taro';
+
 
 const components = require.context('./modules',false,/\.ts$/);
 const routesCofig: Array<RouteRecordRaw> =recursiveRoutes(components);

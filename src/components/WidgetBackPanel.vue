@@ -23,7 +23,7 @@
 import {onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { LayoutManager} from 'xframelib-taro';
-import { deepMerge, Global, uuid } from 'xframelib-taro';
+import { Global, uuid } from 'xframelib-taro';
 defineProps({
     hasHeader: {
         type: Boolean,
@@ -38,7 +38,7 @@ let CurrentWidgetInfo: any;
 const title = ref('测试一下');
 let widgetID = '';
 if (Global.CurrentWidget) {
-    CurrentWidgetInfo = deepMerge(Global.CurrentWidget, {});
+    CurrentWidgetInfo = { ...Global.CurrentWidget };
     title.value = CurrentWidgetInfo.target.label;
     widgetID = CurrentWidgetInfo.target.id;
 }

@@ -29,8 +29,9 @@
 </template>
 
 <script setup lang="ts">
+import { PathTourist } from 'xframelib-taro';
 import { onMounted, ref } from "vue";
-import { Global,PathTourist } from "xframelib-taro";
+import { Global } from 'xframelib-taro';
 import Taro from "@tarojs/taro";
 import { getRightURL } from "@/utils/sysTool";
 

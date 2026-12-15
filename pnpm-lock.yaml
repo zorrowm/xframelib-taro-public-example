@@ -206,8 +206,8 @@ importers:
         specifier: ^5.7.1
         version: 5.7.1(@vue/compiler-sfc@3.5.47)(esbuild@0.21.5)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rollup@3.30.0)(vue@3.5.47(typescript@6.0.3))(webpack@5.104.1(@swc/core@1.3.96)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(esbuild@0.21.5)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(uglify-js@3.19.3))
       xframelib-taro:
-        specifier: ^0.2.0
-        version: 0.2.0(1fb6be8d0482a682a2467e9a7216ebd6)
+        specifier: file:../xframelib-taro/publish
+        version: file:../xframelib-taro/publish(@tarojs/taro@4.3.3(1fb6be8d0482a682a2467e9a7216ebd6))(vue@3.5.47(typescript@6.0.3))
     devDependencies:
       '@babel/core':
         specifier: ^7.29.19
@@ -5220,10 +5220,6 @@ packages:
     resolution: {integrity: sha512-sW09qAaIaVrB8p5tTWxx32sY5b0gZnF2tMBX/vwlv4iv5lvri8GnpYWKRKunDgrOF0YgjFZOPvUh8/QMmYhoww==}
     engines: {node: '>=0.6'}
 
-  qs@6.17.2:
-    resolution: {integrity: sha512-bvpC1/FAyCs9N4zOou5SfKHfyzEnDadNuspMmBKFU7enxU6Mx2DMtDhXavBs2G3SC1SpyDhJkOk5InIIMMEksw==}
-    engines: {node: '>=0.6'}
-
   quansync@0.2.11:
     resolution: {integrity: sha512-AifT7QEbW9Nri4tAwR5M/uzpBuqfZf+zwaEM/QkzEjj7NBuFD2rBuy0K3dE+8wltbezDV7JMA0WfnCPYRSYbXA==}
 
@@ -6325,8 +6321,11 @@ packages:
       utf-8-validate:
         optional: true
 
-  xframelib-taro@0.2.0:
-    resolution: {integrity: sha512-8yTJtc7BsWLJJaUF9wlU/j9GjjsJSmX6l8sro10AQJIZCdDUhMEX6vy9Z2fcfXCgBtBile+wNmRbadvHXv8bQw==}
+  xframelib-taro@file:../xframelib-taro/publish:
+    resolution: {directory: ../xframelib-taro/publish, type: directory}
+    peerDependencies:
+      '@tarojs/taro': ^4.3.3
+      vue: ^3.5.0
 
   xml-name-validator@5.0.0:
     resolution: {integrity: sha512-EvGK8EJ3DhaHfbRlETOWAS5pO9MZITeauHKJyb8wyajUfQUenkIg2MvLDTZ4T/TgIcm3HU0TFBgWWboAZ30UHg==}
@@ -11723,11 +11722,6 @@ snapshots:
       es-define-property: 1.0.1
       side-channel: 1.1.1
 
-  qs@6.17.2:
-    dependencies:
-      es-define-property: 1.0.1
-      side-channel: 1.1.1
-
   quansync@0.2.11: {}
 
   quansync@1.0.0: {}
@@ -12888,25 +12882,12 @@ snapshots:
 
   ws@8.23.2: {}
 
-  xframelib-taro@0.2.0(1fb6be8d0482a682a2467e9a7216ebd6):
+  xframelib-taro@file:../xframelib-taro/publish(@tarojs/taro@4.3.3(1fb6be8d0482a682a2467e9a7216ebd6))(vue@3.5.47(typescript@6.0.3)):
     dependencies:
       '@iconify/utils': 3.1.8
       '@tarojs/taro': 4.3.3(1fb6be8d0482a682a2467e9a7216ebd6)
       lru-cache: 11.6.0
-      qs: 6.17.2
-      tslib: 2.9.1
-    transitivePeerDependencies:
-      - '@tarojs/components'
-      - '@tarojs/helper'
-      - '@tarojs/shared'
-      - '@types/react'
-      - html-webpack-plugin
-      - postcss
-      - rollup
-      - vue
-      - webpack
-      - webpack-chain
-      - webpack-dev-server
+      vue: 3.5.47(typescript@6.0.3)
 
   xml-name-validator@5.0.0: {}
 

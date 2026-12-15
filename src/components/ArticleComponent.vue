@@ -1,5 +1,4 @@
 <template>
-  <view>
     <div class="outer">
       <div class="inner">
         <div class="textContainer">
@@ -7,22 +6,21 @@
         </div>
       </div>
     </div>
-  </view>
 </template>
 
 <script setup></script>
 
 <style lang="scss">
 .outer {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: calc(100% - 100px);
   background-color: #e8c07f;
   display: flex;
   justify-content: center;
 }
 .inner {
-  width: 90vw;
-  height: 100vh;
+  width: 90%;
+  height: 100%;
   background-color: #d08659;
   display: flex;
   justify-content: center;

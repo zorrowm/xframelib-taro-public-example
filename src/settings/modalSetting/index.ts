@@ -1,5 +1,7 @@
-import { globFilterObjects } from 'xframelib-taro';
-import type {IModalConfig} from 'xframelib-taro';
+import { globFilterObjects } from '@/utils/configModules';
+import type { IModalConfig } from '@/models/appConfig';
+
+
 
 /**
  * modal窗体配置项

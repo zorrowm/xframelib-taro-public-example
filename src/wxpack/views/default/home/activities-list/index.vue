@@ -25,9 +25,10 @@
 </template>
 
 <script setup lang="ts">
+import { PathTourist } from 'xframelib-taro';
 import { onMounted, ref } from "vue";
 import { GetContentsv1 } from "@/api/TaianMuseumManageSystem";
-import { PathTourist } from "xframelib-taro";
+
 const dataList = ref<any[]>([]);
 
 function getBackImage(url: string) {

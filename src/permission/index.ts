@@ -34,7 +34,8 @@ export function hasFunction(funcID: string): boolean {
  * 不对权限验证，只验证用户
  */
 export function isNoRightVerify() {
-  return Global.Config.UI.IsNoLogin || Global.Config.UI.OnlyUserVerify;
+  const ui = Global.Config.UI as { IsNoLogin?: boolean; OnlyUserVerify?: boolean } | undefined;
+  return Boolean(ui?.IsNoLogin || ui?.OnlyUserVerify);
 }
 
 /**

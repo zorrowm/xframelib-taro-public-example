@@ -9,13 +9,15 @@
 </template>
 
 <script setup lang="ts">
+import type { IWidgetMenu } from '@/models/appConfig';
+import { MenuItemEnum } from '@/models/appConfig';
 // import * as ActionTool from 'src/actions';
 import { OffEventHandler, OnEventHandler } from 'src/events/index';
 import MenuSettings from 'src/settings/widgetMenuSetting/index';
 import { onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
-import type { IWidgetMenu, LayoutManager } from 'xframelib-taro';
-import { Global, MenuItemEnum, SysEvents } from 'xframelib-taro';
+import type { LayoutManager } from 'xframelib-taro';
+import { Global, SysEvents } from 'xframelib-taro';
 import { getRightURL } from "@/utils/sysTool";
 
 const props = defineProps({
@@ -134,9 +136,9 @@ function getClass(item: IWidgetMenu) {
 
 function getImageURL(item: IWidgetMenu) {
   if (selectedMap.value?.has(item.name) && selectedMap.value.get(item.name)) {
-    return getRightURL(item.imgActive);
+    return getRightURL(item.imgActive ?? item.img ?? '');
   } else {
-    return getRightURL(item.img);
+    return getRightURL(item.img ?? '');
   }
 }
 

@@ -1,8 +1,10 @@
 <template>
   <LayoutContainer :layoutID="layoutIDRef">
-        <!-- <template #main>
-            777777777777
-          </template> -->
+    <template #main>
+      <view class="layout-route-content widget-interactive">
+        <router-view />
+      </view>
+    </template>
   </LayoutContainer>
 </template>
 

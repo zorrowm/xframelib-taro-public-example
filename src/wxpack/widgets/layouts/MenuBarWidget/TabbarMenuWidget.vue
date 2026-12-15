@@ -7,14 +7,15 @@
 
 <script setup lang="ts">
 import DefaultTabMenuBar from 'src/components/WidgetMenuBar/index.vue';
-import { getCurrentInstance, onMounted, ref,watch } from 'vue';
+import { onMounted, ref,watch } from 'vue';
+import { useWidget } from 'xframelib-taro';
 import DefaultBarMenuSettings from 'src/settings/widgetMenuSetting/defaultBarMenu';
 import { useRoute } from 'vue-router';
 const childMenus = ref(DefaultBarMenuSettings);
 const layoutIDRef = ref('');
-const instance = getCurrentInstance();
-const wid = instance?.proxy?.$options.id;
-const layoutid = instance?.proxy?.$options.layoutID;
+const { currentWidget } = useWidget();
+const wid = currentWidget.wid;
+const layoutid = currentWidget.layoutid;
 const keyRef = ref(wid);
 
 const route = useRoute();

@@ -7,8 +7,9 @@
 </template>
 
 <script setup lang="ts">
+import { PathTourist } from 'xframelib-taro';
 import { Global } from 'xframelib-taro';
-import  { PathTourist } from 'xframelib-taro';
+
 
 
 function doGoback()

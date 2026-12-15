@@ -1,5 +1,7 @@
-import type { IWidgetMenu } from 'xframelib-taro';
-import { globFilterObjects } from 'xframelib-taro';
+import type { IWidgetMenu } from '@/models/appConfig';
+import { globFilterObjects } from '@/utils/configModules';
+
+
 
 const components = require.context('./modules',false,/\.ts$/);
 const menuCofig: Array<IWidgetMenu> = globFilterObjects<IWidgetMenu>(components, true);

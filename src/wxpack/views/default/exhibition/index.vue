@@ -13,9 +13,10 @@
 </template>
 
 <script lang="ts" setup>
+import { PathTourist } from 'xframelib-taro';
 import { onMounted, onUnmounted,ref } from "vue";
 import {lighten} from 'xframelib-taro';
-import  { PathTourist } from 'xframelib-taro';
+
 
 const data = ref([
 {

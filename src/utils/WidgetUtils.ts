@@ -1,4 +1,5 @@
-import type { IWidgetMenu } from 'xframelib-taro';
+import type { IWidgetMenu } from '@/models/appConfig';
+
 /**
  * 过滤查找目标菜单的Widget
  * @param menuCofig

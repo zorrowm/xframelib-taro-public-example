@@ -60,8 +60,9 @@
 </template>
 
 <script setup lang="ts">
+import { PathTourist } from 'xframelib-taro';
 import { ref, onMounted } from "vue";
-import { Global, PathTourist } from "xframelib-taro";
+import { Global } from 'xframelib-taro';
 import { appStore } from "@/stores";
 // import newsList from "@/assets/newsList.json";
 import { getRightURL } from "@/utils/sysTool";

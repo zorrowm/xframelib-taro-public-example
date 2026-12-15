@@ -11,8 +11,9 @@
   </template>
 
   <script lang="ts" setup>
+import { PathTourist } from 'xframelib-taro';
   import SinglePagePanel from '@/components/SinglePagePanel.vue';
-  import { PathTourist} from "xframelib-taro";
+
    import {ref} from 'vue';
    import { getRightURL } from "@/utils/sysTool";
 

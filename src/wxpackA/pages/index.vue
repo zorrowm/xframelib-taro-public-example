@@ -1,28 +1,24 @@
 <template>
     <div :style="appStyle" class="appContainer">
-        <LayoutContainer :layoutID="layoutIDRef">
-            <!-- <template #main>
-                777777777777
-            </template> -->
-        </LayoutContainer>
+        <router-view />
     </div>
 </template>
 
 <script lang="ts" setup>
+import { PathTourist } from 'xframelib-taro';
 import { OffEventHandler, OnEventHandler } from 'src/events';
-import { computed, onMounted, onUnmounted,ref } from 'vue';
-import { Global,LayoutContainer, SysEvents } from 'xframelib-taro';
+import { computed, onMounted, onUnmounted } from 'vue';
+import { Global, SysEvents } from 'xframelib-taro';
 import WidgetsEvent from '@/events/modules/WidgetsEvent';
 import { appStore } from '@/stores';
 import routesArray from '../routerA/index';
-import { PathTourist} from "xframelib-taro";
+
 
 const appState = appStore();
 const appStyle = computed(() => {
     const barHeight=appState.statusBarHeight??0;
     return `--window-height:${appState.windowHeight}px; --status-bar-height:${barHeight}px`;
 });
-const layoutIDRef = ref('branchALayout');
 
 function requestErrorHandler(errData: any) {
     if (!errData.isExceptionInfo) {
@@ -47,7 +43,8 @@ function doUnloadWidgetHandler(widgetID: string) {
 onMounted(() => {
     const routes=routesArray;
     //初始化-视图路由
-    PathTourist.initRoutes(routes,'/home');
+    PathTourist.CurrentPageURL = '/wxpackA/pages/index';
+    PathTourist.initRoutes(routes, '/main/home');
     //统一捕捉处理Axios请求异常
     OnEventHandler(SysEvents.AxiosRequestErrorEvent, requestErrorHandler);
     OnEventHandler(WidgetsEvent.WidgetClosed, doUnloadWidgetHandler);
